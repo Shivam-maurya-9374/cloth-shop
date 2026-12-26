@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="description" content="WEARLY — Premium fashion for Men, Women & Kids. New Season '26 collection." />
+<meta name="theme-color" content="#faf8f5" />
+<title>WEARLY — Your Style. Your Story.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   1. DESIGN TOKENS
+   ============================================================ */
+:root{
+  --bg:#faf8f5;
+  --surface:#ffffff;
+  --ink:#111111;
+  --ink-2:#3d3d3d;
+  --muted:#7a7a7a;
+  --line:#e6e1da;
+  --line-2:#efeae3;
+  --sale:#b3261e;
+  --success:#1f7a3f;
+  --radius:10px;
+  --radius-sm:6px;
+  --shadow-sm:0 1px 2px rgba(17,17,17,.06);
+  --shadow-md:0 8px 24px -10px rgba(17,17,17,.18);
+  --shadow-lg:0 24px 60px -24px rgba(17,17,17,.28);
+  --container:1360px;
+  --nav-h:72px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
+html{
+  scroll-behavior:smooth;
+  -webkit-text-size-adjust:100%;
+  -webkit-tap-highlight-color:transparent;
+}
+body{
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  background:var(--bg); color:var(--ink);
+  font-size:15px; line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+  min-height:100vh;
+  min-height:100dvh;
+}
+body.no-scroll{ overflow:hidden; }
+img{ display:block; max-width:100%; height:auto; }
+a{ color:inherit; text-decoration:none; -webkit-tap-highlight-color:transparent; }
+button{ font:inherit; color:inherit; background:none; border:none; cursor:pointer; -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+ul{ list-style:none; }
+.serif{ font-family:'Fraunces',Georgia,serif; }
+.container{ max-width:var(--container); margin:0 auto; padding:0 32px; }
+.sr-only{
+  position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+  overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0;
+}
+
+@media (hover:none){
+  .card:hover{ transform:none; box-shadow:none; border-color:var(--line-2); }
+  .card:hover .card-media img{ transform:none; }
+  .quick-add{ opacity:1 !important; transform:translateY(0) !important; }
+  .wish{ width:42px; height:42px; }
+}
+
+/* ============================================================
+   2. MUSIC UNLOCK BANNER
+   ============================================================ */
+#musicUnlock{
+  position:fixed; top:0; left:0; right:0; z-index:9999;
+  background:linear-gradient(135deg,#111 0%,#2a2a2a 100%);
+  color:#f6f3ee;
+  padding:14px 22px;
+  padding-top:calc(14px + env(safe-area-inset-top));
+  text-align:center;
+  font-size:13.5px; font-weight:500;
+  letter-spacing:.3px;
+  display:flex; align-items:center; justify-content:center; gap:14px;
+  transform:translateY(-100%);
+  transition:transform .4s cubic-bezier(.22,.61,.36,1);
+  cursor:pointer;
+  box-shadow:0 4px 20px rgba(0,0,0,.25);
+}
+#musicUnlock.show{ transform:translateY(0); }
+#musicUnlock .pulse-dot{
+  width:9px; height:9px; border-radius:50%;
+  background:#7ddc9a;
+  box-shadow:0 0 0 0 rgba(125,220,154,.7);
+  animation:dotPulse 1.6s infinite;
+  flex-shrink:0;
+}
+@keyframes dotPulse{
+  0%   { box-shadow:0 0 0 0 rgba(125,220,154,.7); }
+  70%  { box-shadow:0 0 0 12px rgba(125,220,154,0); }
+  100% { box-shadow:0 0 0 0 rgba(125,220,154,0); }
+}
+#musicUnlock b{ font-weight:700; letter-spacing:.6px; }
+
+/* ============================================================
+   3. ANNOUNCEMENT BAR
+   ============================================================ */
+.announce{
+  background:var(--ink); color:#f6f3ee;
+  font-size:12px; letter-spacing:.5px;
+  text-align:center; padding:10px 16px;
+  font-weight:500;
+}
+.announce b{ font-weight:700; letter-spacing:1px; }
+
+/* ============================================================
+   4. HEADER / NAV
+   ============================================================ */
+.header{
+  position:sticky; top:0; z-index:200;
+  background:rgba(250,248,245,.88);
+  backdrop-filter:saturate(180%) blur(14px);
+  -webkit-backdrop-filter:saturate(180%) blur(14px);
+  border-bottom:1px solid var(--line);
+  transition:box-shadow .3s var(--ease), top .4s var(--ease);
+}
+#musicUnlock.show ~ .header{ top:46px; }
+.header.scrolled{ box-shadow:var(--shadow-sm); }
+.nav{
+  height:var(--nav-h);
+  display:grid; grid-template-columns:auto 1fr auto;
+  align-items:center; gap:40px;
+}
+.brand{
+  font-family:'Fraunces',serif;
+  font-size:24px; font-weight:700; letter-spacing:4px;
+  cursor:pointer; user-select:none; white-space:nowrap;
+  transition:opacity .2s;
+}
+.brand:hover{ opacity:.7; }
+.nav-links{
+  display:flex; gap:34px;
+  font-size:13.5px; font-weight:500; letter-spacing:.3px;
+  justify-content:center;
+}
+.nav-links a{ position:relative; padding:6px 0; transition:color .2s; }
+.nav-links a::after{
+  content:''; position:absolute; left:0; bottom:0;
+  width:0; height:1.5px; background:var(--ink);
+  transition:width .28s var(--ease);
+}
+.nav-links a:hover::after,
+.nav-links a.active::after{ width:100%; }
+.nav-links a.sale-link{ color:var(--sale); font-weight:600; }
+.nav-actions{ display:flex; align-items:center; gap:2px; }
+.icon-btn{
+  width:42px; height:42px; border-radius:50%;
+  display:grid; place-items:center;
+  position:relative; transition:background .2s;
+}
+.icon-btn:hover{ background:rgba(17,17,17,.06); }
+.icon-btn:active{ background:rgba(17,17,17,.10); }
+.icon-btn svg{ width:20px; height:20px; stroke:var(--ink); fill:none; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+.icon-btn.active{ background:rgba(17,17,17,.08); }
+.badge{
+  position:absolute; top:6px; right:6px;
+  min-width:17px; height:17px; padding:0 4px;
+  background:var(--ink); color:#fff;
+  font-size:10px; font-weight:700; line-height:17px;
+  text-align:center; border-radius:9px;
+  transform:scale(0); transition:transform .25s var(--ease);
+}
+.badge.show{ transform:scale(1); }
+.badge.pulse{ animation:pulse .4s var(--ease); }
+@keyframes pulse{ 50%{ transform:scale(1.35); } }
+.hamburger{ display:none; }
+.mobile-menu{
+  display:none;
+  position:fixed; inset:0; z-index:190;
+  background:var(--bg);
+  padding:100px 32px 40px;
+  padding-top:calc(100px + env(safe-area-inset-top));
+  flex-direction:column; gap:6px;
+  transform:translateX(100%);
+  transition:transform .35s var(--ease);
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+}
+.mobile-menu.open{ transform:translateX(0); }
+.mobile-menu a{
+  font-family:'Fraunces',serif;
+  font-size:32px; font-weight:600; padding:14px 0;
+  border-bottom:1px solid var(--line);
+}
+
+/* ============================================================
+   5. HERO
+   ============================================================ */
+.hero{
+  display:grid; grid-template-columns:1.05fr 1fr;
+  align-items:center; gap:70px;
+  padding:70px 0 100px;
+}
+.hero-eyebrow{
+  display:inline-flex; align-items:center; gap:10px;
+  font-size:11px; font-weight:600; letter-spacing:3px;
+  color:var(--muted); text-transform:uppercase;
+  margin-bottom:26px;
+}
+.hero-eyebrow::before{ content:''; width:28px; height:1px; background:var(--muted); }
+.hero h1{
+  font-family:'Fraunces',serif;
+  font-size:clamp(36px, 5.6vw, 76px);
+  line-height:1.02; font-weight:600;
+  letter-spacing:-1.5px;
+  margin-bottom:26px;
+}
+.hero h1 em{ font-style:italic; font-weight:400; color:var(--ink-2); }
+.hero-lede{
+  font-size:16px; color:var(--muted);
+  max-width:440px; line-height:1.65;
+  margin-bottom:38px;
+}
+.hero-cta{ display:flex; gap:14px; flex-wrap:wrap; margin-bottom:40px; }
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:10px;
+  padding:16px 34px; border-radius:var(--radius-sm);
+  font-size:12.5px; font-weight:700; letter-spacing:1.6px;
+  text-transform:uppercase;
+  border:1.5px solid var(--ink);
+  background:var(--ink); color:#fff;
+  transition:all .25s var(--ease);
+  cursor:pointer; white-space:nowrap;
+  min-height:48px;
+}
+.btn:hover{ background:transparent; color:var(--ink); transform:translateY(-1px); }
+.btn:active{ transform:translateY(0); }
+.btn.ghost{ background:transparent; color:var(--ink); }
+.btn.ghost:hover{ background:var(--ink); color:#fff; }
+.btn.full{ width:100%; }
+.hero-meta{
+  display:flex; gap:34px; padding-top:28px;
+  border-top:1px solid var(--line);
+  flex-wrap:wrap;
+}
+.hero-meta div strong{
+  display:block; font-family:'Fraunces',serif;
+  font-size:26px; font-weight:600; line-height:1;
+  margin-bottom:6px;
+}
+.hero-meta div span{ font-size:11.5px; letter-spacing:1.2px; color:var(--muted); text-transform:uppercase; }
+.hero-visual{
+  position:relative;
+  aspect-ratio:4/5;
+  border-radius:var(--radius);
+  overflow:hidden;
+  box-shadow:var(--shadow-lg);
+}
+.hero-visual img{ width:100%; height:100%; object-fit:cover; }
+.hero-badge{
+  position:absolute; left:24px; bottom:24px;
+  background:rgba(255,255,255,.96);
+  backdrop-filter:blur(10px);
+  padding:14px 20px; border-radius:var(--radius-sm);
+  box-shadow:var(--shadow-md);
+}
+.hero-badge strong{ display:block; font-size:13px; font-weight:700; letter-spacing:.4px; }
+.hero-badge span{ font-size:11.5px; color:var(--muted); }
+
+/* ============================================================
+   6. MARQUEE
+   ============================================================ */
+.strip{
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  padding:22px 0; overflow:hidden;
+  background:var(--surface);
+}
+.strip-track{
+  display:flex; gap:70px; white-space:nowrap;
+  animation:marquee 32s linear infinite;
+  font-family:'Fraunces',serif;
+  font-size:20px; font-weight:600; letter-spacing:1px;
+  color:var(--ink-2);
+  will-change:transform;
+}
+.strip-track span{ display:inline-flex; align-items:center; gap:70px; }
+.strip-track span::after{ content:'✦'; font-size:14px; color:var(--muted); }
+@keyframes marquee{ to{ transform:translateX(-50%); } }
+
+/* ============================================================
+   7. SECTION
+   ============================================================ */
+.section{ padding:88px 0; }
+.section-head{
+  display:flex; align-items:flex-end; justify-content:space-between;
+  gap:24px; margin-bottom:44px; flex-wrap:wrap;
+}
+.section-head h2{
+  font-family:'Fraunces',serif;
+  font-size:clamp(28px, 3.4vw, 44px);
+  font-weight:600; letter-spacing:-.8px; line-height:1.1;
+  margin-bottom:8px;
+}
+.section-head p{ color:var(--muted); font-size:15px; max-width:520px; }
+.link-arrow{
+  display:inline-flex; align-items:center; gap:8px;
+  font-size:12.5px; font-weight:700; letter-spacing:1.4px;
+  text-transform:uppercase; padding-bottom:4px;
+  border-bottom:1.5px solid var(--ink);
+  transition:gap .25s var(--ease);
+}
+.link-arrow:hover{ gap:14px; }
+
+/* ============================================================
+   8. FILTERS
+   ============================================================ */
+.filters{
+  display:flex; gap:10px; margin-bottom:34px;
+  flex-wrap:wrap; align-items:center;
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+  padding-bottom:4px;
+}
+.filters::-webkit-scrollbar{ display:none; }
+.chip{
+  padding:9px 20px; border-radius:100px;
+  border:1px solid var(--line);
+  background:var(--surface);
+  font-size:12.5px; font-weight:600; letter-spacing:.4px;
+  transition:all .2s var(--ease);
+  white-space:nowrap;
+  flex-shrink:0;
+}
+.chip:hover{ border-color:var(--ink); }
+.chip.active{ background:var(--ink); color:#fff; border-color:var(--ink); }
+
+/* ============================================================
+   9. PRODUCT GRID
+   ============================================================ */
+.grid{
+  display:grid; grid-template-columns:repeat(4,1fr);
+  gap:28px 24px;
+}
+.card{
+  background:var(--surface);
+  border-radius:var(--radius);
+  overflow:hidden;
+  border:1px solid var(--line-2);
+  transition:transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s;
+  position:relative;
+  display:flex; flex-direction:column;
+}
+.card:hover{
+  transform:translateY(-6px);
+  box-shadow:var(--shadow-md);
+  border-color:transparent;
+}
+.card-media{
+  position:relative; aspect-ratio:3/4;
+  overflow:hidden; background:#f0ece6;
+}
+.card-media img{
+  width:100%; height:100%; object-fit:cover;
+  transition:transform .7s var(--ease);
+}
+.card:hover .card-media img{ transform:scale(1.06); }
+.tag{
+  position:absolute; top:14px; left:14px; z-index:2;
+  padding:6px 11px; border-radius:3px;
+  font-size:10px; font-weight:700; letter-spacing:1.4px;
+  text-transform:uppercase;
+  background:var(--ink); color:#fff;
+}
+.tag.sale{ background:var(--sale); }
+.tag.new{ background:var(--ink); }
+.wish{
+  position:absolute; top:12px; right:12px; z-index:2;
+  width:38px; height:38px; border-radius:50%;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(6px);
+  display:grid; place-items:center;
+  transition:transform .2s var(--ease), background .2s;
+  box-shadow:var(--shadow-sm);
+}
+.wish:hover{ transform:scale(1.08); }
+.wish svg{ width:17px; height:17px; stroke:var(--ink); fill:none; stroke-width:1.8; transition:all .2s; }
+.wish.active svg{ fill:var(--sale); stroke:var(--sale); }
+.wish.active{ animation:heartPop .35s var(--ease); }
+@keyframes heartPop{ 50%{ transform:scale(1.25); } }
+.quick-add{
+  position:absolute; left:14px; right:14px; bottom:14px;
+  padding:13px; border-radius:var(--radius-sm);
+  background:rgba(17,17,17,.94);
+  color:#fff; font-size:11.5px; font-weight:700;
+  letter-spacing:1.4px; text-transform:uppercase;
+  opacity:0; transform:translateY(10px);
+  transition:all .3s var(--ease);
+  backdrop-filter:blur(6px);
+}
+.card:hover .quick-add{ opacity:1; transform:translateY(0); }
+.quick-add:hover{ background:var(--ink); }
+.card-body{
+  padding:18px 18px 20px;
+  display:flex; flex-direction:column; flex:1;
+}
+.card-cat{
+  font-size:10.5px; font-weight:600; letter-spacing:1.4px;
+  text-transform:uppercase; color:var(--muted);
+  margin-bottom:8px;
+}
+.card-title{ font-size:15px; font-weight:600; line-height:1.35; margin-bottom:10px; }
+.card-rating{
+  display:flex; align-items:center; gap:6px;
+  font-size:12px; color:var(--muted); margin-bottom:12px;
+  flex-wrap:wrap;
+}
+.card-rating .stars{ color:#d4a017; letter-spacing:1px; font-size:12px; }
+.price-row{ display:flex; align-items:baseline; gap:9px; margin-top:auto; flex-wrap:wrap; }
+.price{ font-size:16px; font-weight:700; letter-spacing:-.2px; }
+.price-old{ font-size:13px; color:var(--muted); text-decoration:line-through; font-weight:400; }
+.discount{ font-size:11px; font-weight:700; color:var(--success); letter-spacing:.4px; }
+
+/* ============================================================
+   10. EDITORIAL
+   ============================================================ */
+.editorial{
+  display:grid; grid-template-columns:1fr 1fr;
+  background:var(--ink); color:#f6f3ee;
+  border-radius:var(--radius); overflow:hidden;
+  margin:0 0 88px;
+}
+.editorial-text{
+  padding:70px 60px;
+  display:flex; flex-direction:column; justify-content:center;
+}
+.editorial-text .eyebrow{
+  font-size:11px; font-weight:600; letter-spacing:3px;
+  text-transform:uppercase; color:#b8b0a4; margin-bottom:20px;
+}
+.editorial-text h3{
+  font-family:'Fraunces',serif;
+  font-size:clamp(26px, 3.2vw, 42px);
+  font-weight:600; line-height:1.12; letter-spacing:-.8px;
+  margin-bottom:20px;
+}
+.editorial-text p{ color:#b8b0a4; line-height:1.7; margin-bottom:32px; max-width:400px; }
+.editorial-text .btn{
+  align-self:flex-start;
+  background:#f6f3ee; color:var(--ink); border-color:#f6f3ee;
+}
+.editorial-text .btn:hover{ background:transparent; color:#f6f3ee; }
+.editorial-img{ min-height:420px; }
+.editorial-img img{ width:100%; height:100%; object-fit:cover; }
+
+/* ============================================================
+   11. FEATURES
+   ============================================================ */
+.features{
+  display:grid; grid-template-columns:repeat(4,1fr);
+  gap:1px; background:var(--line);
+  border:1px solid var(--line);
+  border-radius:var(--radius); overflow:hidden;
+  margin-bottom:88px;
+}
+.feature{ background:var(--surface); padding:34px 28px; text-align:center; }
+.feature svg{
+  width:26px; height:26px; margin:0 auto 14px;
+  stroke:var(--ink); fill:none; stroke-width:1.5;
+  stroke-linecap:round; stroke-linejoin:round;
+}
+.feature h4{ font-size:13.5px; font-weight:700; letter-spacing:.4px; margin-bottom:6px; }
+.feature p{ font-size:12.5px; color:var(--muted); line-height:1.5; }
+
+/* ============================================================
+   12. NEWSLETTER
+   ============================================================ */
+.newsletter{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:64px 48px; text-align:center;
+  margin-bottom:88px;
+}
+.newsletter h3{
+  font-family:'Fraunces',serif;
+  font-size:clamp(24px, 3vw, 38px); font-weight:600;
+  letter-spacing:-.6px; margin-bottom:12px;
+}
+.newsletter p{ color:var(--muted); margin-bottom:32px; max-width:480px; margin-inline:auto; }
+.newsletter form{ display:flex; gap:10px; max-width:480px; margin:0 auto; }
+.newsletter input{
+  flex:1; padding:16px 20px;
+  border:1.5px solid var(--line); border-radius:var(--radius-sm);
+  background:var(--bg); font:inherit; font-size:16px;
+  transition:border-color .2s;
+  min-width:0;
+  min-height:48px;
+}
+.newsletter input:focus{ outline:none; border-color:var(--ink); }
+
+/* ============================================================
+   13. FOOTER
+   ============================================================ */
+.footer{
+  border-top:1px solid var(--line);
+  padding:70px 0 30px; background:var(--bg);
+}
+.footer-grid{
+  display:grid; grid-template-columns:1.6fr repeat(3,1fr);
+  gap:50px; margin-bottom:50px;
+}
+.footer-brand .brand{ margin-bottom:16px; }
+.footer-brand p{ color:var(--muted); font-size:13.5px; line-height:1.7; max-width:300px; margin-bottom:22px; }
+.socials{ display:flex; gap:10px; }
+.socials a{
+  width:38px; height:38px; border-radius:50%;
+  border:1px solid var(--line);
+  display:grid; place-items:center;
+  transition:all .2s var(--ease);
+}
+.socials a:hover{ background:var(--ink); border-color:var(--ink); }
+.socials a:hover svg{ stroke:#fff; }
+.socials svg{ width:16px; height:16px; stroke:var(--ink); fill:none; stroke-width:1.7; }
+.footer-col h5{
+  font-size:11.5px; font-weight:700; letter-spacing:1.6px;
+  text-transform:uppercase; margin-bottom:20px;
+}
+.footer-col ul{ display:flex; flex-direction:column; gap:12px; }
+.footer-col a{ font-size:13.5px; color:var(--muted); transition:color .2s; }
+.footer-col a:hover{ color:var(--ink); }
+.footer-bottom{
+  padding-top:28px; border-top:1px solid var(--line);
+  display:flex; justify-content:space-between; align-items:center;
+  gap:20px; flex-wrap:wrap;
+  font-size:12.5px; color:var(--muted);
+}
+.payment{ display:flex; gap:8px; flex-wrap:wrap; }
+.payment span{
+  padding:4px 10px; border:1px solid var(--line);
+  border-radius:4px; font-size:10.5px; font-weight:600;
+  letter-spacing:.6px; background:var(--surface);
+}
+
+/* ============================================================
+   14. CART DRAWER
+   ============================================================ */
+.overlay{
+  position:fixed; inset:0; z-index:300;
+  background:rgba(17,17,17,.45);
+  backdrop-filter:blur(2px);
+  opacity:0; visibility:hidden;
+  transition:opacity .3s var(--ease), visibility .3s;
+}
+.overlay.open{ opacity:1; visibility:visible; }
+.drawer{
+  position:fixed; top:0; right:0; bottom:0; z-index:310;
+  width:min(440px, 100%);
+  background:var(--surface);
+  display:flex; flex-direction:column;
+  transform:translateX(100%);
+  transition:transform .4s var(--ease);
+  box-shadow:var(--shadow-lg);
+}
+.drawer.open{ transform:translateX(0); }
+.drawer-head{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:24px 26px; border-bottom:1px solid var(--line);
+  padding-top:calc(24px + env(safe-area-inset-top));
+}
+.drawer-head h3{
+  font-family:'Fraunces',serif;
+  font-size:22px; font-weight:600; letter-spacing:-.3px;
+}
+.drawer-head .count{ font-size:12px; color:var(--muted); margin-top:2px; }
+.close-btn{
+  width:40px; height:40px; border-radius:50%;
+  display:grid; place-items:center;
+  transition:background .2s;
+  flex-shrink:0;
+}
+.close-btn:hover{ background:rgba(17,17,17,.06); }
+.close-btn svg{ width:18px; height:18px; stroke:var(--ink); stroke-width:1.8; fill:none; stroke-linecap:round; }
+.drawer-body{ flex:1; overflow-y:auto; padding:20px 26px; -webkit-overflow-scrolling:touch; }
+.drawer-body::-webkit-scrollbar{ width:5px; }
+.drawer-body::-webkit-scrollbar-thumb{ background:var(--line); border-radius:3px; }
+.empty-cart{ text-align:center; padding:70px 20px; color:var(--muted); }
+.empty-cart svg{
+  width:52px; height:52px; margin:0 auto 20px;
+  stroke:var(--line); fill:none; stroke-width:1.2;
+}
+.empty-cart p{ margin-bottom:24px; font-size:14px; }
+.cart-item{
+  display:grid; grid-template-columns:82px 1fr auto;
+  gap:16px; padding:18px 0;
+  border-bottom:1px solid var(--line-2);
+  animation:slideIn .35s var(--ease);
+}
+@keyframes slideIn{ from{ opacity:0; transform:translateX(18px); } }
+.cart-item:last-child{ border-bottom:none; }
+.cart-item-img{
+  width:82px; height:104px; border-radius:var(--radius-sm);
+  overflow:hidden; background:#f0ece6;
+}
+.cart-item-img img{ width:100%; height:100%; object-fit:cover; }
+.cart-item-info h4{ font-size:14px; font-weight:600; margin-bottom:4px; line-height:1.35; }
+.cart-item-info .meta{ font-size:11.5px; color:var(--muted); margin-bottom:10px; }
+.cart-item-info .p{ font-size:14px; font-weight:700; }
+.qty{
+  display:inline-flex; align-items:center;
+  border:1px solid var(--line); border-radius:var(--radius-sm);
+  overflow:hidden; margin-top:10px;
+}
+.qty button{
+  width:32px; height:32px;
+  display:grid; place-items:center;
+  font-size:15px; color:var(--ink-2);
+  transition:background .2s;
+}
+.qty button:hover{ background:var(--bg); }
+.qty span{
+  min-width:34px; text-align:center;
+  font-size:13px; font-weight:600;
+  border-left:1px solid var(--line); border-right:1px solid var(--line);
+  line-height:32px;
+}
+.remove{
+  font-size:11px; color:var(--muted);
+  text-decoration:underline; margin-top:8px;
+  transition:color .2s;
+}
+.remove:hover{ color:var(--sale); }
+.drawer-foot{
+  padding:22px 26px 26px;
+  padding-bottom:calc(26px + env(safe-area-inset-bottom));
+  border-top:1px solid var(--line);
+  background:var(--surface);
+}
+.summary-row{
+  display:flex; justify-content:space-between;
+  font-size:13.5px; margin-bottom:12px; color:var(--ink-2);
+}
+.summary-row.total{
+  font-size:17px; font-weight:700; color:var(--ink);
+  padding-top:14px; margin-top:6px;
+  border-top:1px solid var(--line);
+}
+.drawer-foot .btn{ margin-top:16px; }
+
+/* ============================================================
+   15. TOASTS
+   ============================================================ */
+.toasts{
+  position:fixed; bottom:26px; right:26px; z-index:400;
+  bottom:calc(26px + env(safe-area-inset-bottom));
+  display:flex; flex-direction:column; gap:10px;
+  pointer-events:none;
+}
+.toast{
+  background:var(--ink); color:#f6f3ee;
+  padding:15px 20px; border-radius:var(--radius-sm);
+  font-size:13px; font-weight:500;
+  display:flex; align-items:center; gap:12px;
+  box-shadow:var(--shadow-lg);
+  transform:translateY(120%); opacity:0;
+  transition:all .4s var(--ease);
+  pointer-events:auto; min-width:250px;
+}
+.toast.show{ transform:translateY(0); opacity:1; }
+.toast svg{ width:18px; height:18px; flex-shrink:0; stroke:#7ddc9a; fill:none; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+
+/* ============================================================
+   16. HIDDEN SURPRISE NOTE
+   ============================================================ */
+.secret-note{
+  position:fixed; bottom:16px; left:16px; z-index:120;
+  bottom:calc(16px + env(safe-area-inset-bottom));
+  font-size:14px; opacity:.22;
+  cursor:pointer; user-select:none;
+  transition:opacity .3s, transform .3s;
+}
+.secret-note:hover{ opacity:1; transform:scale(1.15) rotate(-8deg); }
+
+/* ============================================================
+   17. RESPONSIVE — TABLET
+   ============================================================ */
+@media (max-width:1180px){
+  .grid{ grid-template-columns:repeat(3,1fr); gap:24px 20px; }
+  .features{ grid-template-columns:repeat(2,1fr); }
+}
+
+/* ============================================================
+   18. RESPONSIVE — MOBILE / TABLET
+   ============================================================ */
+@media (max-width:1024px){
+  .nav-links{ display:none; }
+  .hamburger{ display:grid; }
+  .nav{ gap:16px; }
+  .hero{ grid-template-columns:1fr; gap:50px; padding:50px 0 70px; }
+  .hero-visual{ max-width:560px; margin:0 auto; width:100%; }
+  .editorial{ grid-template-columns:1fr; }
+  .editorial-img{ min-height:300px; order:-1; }
+  .editorial-text{ padding:50px 40px; }
+  .footer-grid{ grid-template-columns:1fr 1fr; gap:40px; }
+  .mobile-menu{ display:flex; }
+}
+
+/* ============================================================
+   19. RESPONSIVE — SMALL MOBILE
+   ============================================================ */
+@media (max-width:720px){
+  :root{ --nav-h:64px; }
+  .container{ padding:0 20px; }
+  .brand{ font-size:20px; letter-spacing:3px; }
+  .nav-actions{ gap:0; }
+  .icon-btn{ width:38px; height:38px; }
+  .icon-btn svg{ width:18px; height:18px; }
+  .nav-actions .icon-btn[data-secret]{ display:none; }
+  .announce{ font-size:11px; padding:8px 12px; }
+  .hero{ padding:40px 0 60px; gap:36px; }
+  .hero-eyebrow{ font-size:10px; letter-spacing:2px; margin-bottom:18px; }
+  .hero h1{ letter-spacing:-1px; margin-bottom:18px; }
+  .hero-lede{ font-size:15px; margin-bottom:28px; }
+  .hero-cta{ gap:10px; margin-bottom:28px; }
+  .btn{ padding:14px 22px; font-size:11.5px; min-height:46px; flex:1; min-width:140px; }
+  .hero-meta{ gap:20px; padding-top:22px; }
+  .hero-meta div strong{ font-size:20px; }
+  .hero-meta div span{ font-size:10px; }
+  .hero-badge{ left:14px; bottom:14px; padding:10px 14px; }
+  .hero-badge strong{ font-size:12px; }
+  .hero-badge span{ font-size:10.5px; }
+  .strip{ padding:16px 0; }
+  .strip-track{ font-size:15px; gap:40px; }
+  .strip-track span{ gap:40px; }
+  .section{ padding:56px 0; }
+  .section-head{ margin-bottom:32px; gap:16px; }
+  .section-head p{ font-size:14px; }
+  .link-arrow{ font-size:11.5px; }
+  .filters{ gap:8px; margin-bottom:24px; }
+  .chip{ padding:8px 16px; font-size:12px; }
+  .grid{ grid-template-columns:repeat(2,1fr); gap:14px 12px; }
+  .card-media{ aspect-ratio:3/4; }
+  .card-body{ padding:14px 14px 16px; }
+  .card-cat{ font-size:9.5px; margin-bottom:6px; }
+  .card-title{ font-size:13.5px; margin-bottom:8px; }
+  .card-rating{ font-size:11px; margin-bottom:8px; gap:4px; }
+  .card-rating .stars{ font-size:11px; }
+  .price{ font-size:15px; }
+  .price-old{ font-size:12px; }
+  .discount{ font-size:10px; }
+  .quick-add{ opacity:1; transform:translateY(0); padding:11px; font-size:11px; left:10px; right:10px; bottom:10px; }
+  .tag{ top:10px; left:10px; padding:5px 9px; font-size:9px; }
+  .wish{ top:10px; right:10px; width:36px; height:36px; }
+  .editorial{ margin-bottom:56px; }
+  .editorial-text{ padding:40px 24px; }
+  .editorial-text h3{ letter-spacing:-.5px; }
+  .editorial-text p{ font-size:14px; margin-bottom:24px; }
+  .editorial-img{ min-height:240px; }
+  .features{ grid-template-columns:1fr; margin-bottom:56px; }
+  .feature{ padding:26px 22px; }
+  .newsletter{ padding:40px 22px; margin-bottom:56px; }
+  .newsletter p{ font-size:14px; margin-bottom:24px; }
+  .newsletter form{ flex-direction:column; gap:10px; }
+  .newsletter input{ font-size:16px; }
+  .footer{ padding:50px 0 24px; }
+  .footer-grid{ grid-template-columns:1fr; gap:34px; margin-bottom:36px; }
+  .footer-col h5{ margin-bottom:14px; }
+  .footer-bottom{
+    flex-direction:column; align-items:flex-start;
+    gap:16px; font-size:12px;
+  }
+  .payment{ gap:6px; }
+  .payment span{ padding:3px 8px; font-size:10px; }
+  .drawer{ width:100%; }
+  .drawer-head{ padding:20px 20px; padding-top:calc(20px + env(safe-area-inset-top)); }
+  .drawer-body{ padding:16px 20px; }
+  .drawer-foot{ padding:18px 20px; padding-bottom:calc(18px + env(safe-area-inset-bottom)); }
+  .cart-item{ grid-template-columns:70px 1fr auto; gap:12px; }
+  .cart-item-img{ width:70px; height:88px; }
+  .toasts{
+    right:14px; left:14px; bottom:14px;
+    bottom:calc(14px + env(safe-area-inset-bottom));
+  }
+  .toast{ min-width:0; font-size:12.5px; padding:13px 16px; }
+  .secret-note{ bottom:auto; top:80px; left:12px; font-size:12px; }
+  #musicUnlock{ font-size:12px; padding:12px 16px; padding-top:calc(12px + env(safe-area-inset-top)); }
+}
+
+/* ============================================================
+   20. RESPONSIVE — VERY SMALL MOBILE
+   ============================================================ */
+@media (max-width:420px){
+  .container{ padding:0 16px; }
+  .brand{ font-size:18px; letter-spacing:2.5px; }
+  .icon-btn{ width:36px; height:36px; }
+  .hero-meta{ gap:16px; }
+  .hero-meta div strong{ font-size:18px; }
+  .btn{ min-width:120px; padding:12px 18px; }
+  .section-head h2{ font-size:26px; }
+  .grid{ gap:12px 10px; }
+  .card-body{ padding:12px 12px 14px; }
+  .card-title{ font-size:13px; }
+  .price{ font-size:14px; }
+  .mobile-menu a{ font-size:26px; padding:12px 0; }
+}
+
+/* ============================================================
+   21. RESPONSIVE — LANDSCAPE PHONE
+   ============================================================ */
+@media (max-height:500px) and (orientation:landscape){
+  .hero{ padding:30px 0 40px; }
+  .hero-visual{ aspect-ratio:16/9; max-width:100%; }
+  .drawer-head{ padding:14px 20px; }
+}
+
+/* ============================================================
+   22. PREFERS REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion:reduce){
+  *, *::before, *::after{
+    animation-duration:0.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:0.01ms !important;
+    scroll-behavior:auto !important;
+  }
+  .strip-track{ animation:none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     🎵 BACKGROUND MUSIC — apna MP3 yahan lagao
+     ============================================================ -->
+<audio id="bgMusic" src="music/funny.mp4" loop preload="auto"></audio>
+<audio id="surpriseMusic" src="surprise.mp3" preload="auto"></audio>
+
+<!-- ============================================================
+     MUSIC UNLOCK BANNER (sirf tab dikhega agar scroll se bhi block hua)
+     ============================================================ -->
+<div id="musicUnlock" role="button" tabindex="0" aria-label="Tap to enable music">
+  <span class="pulse-dot"></span>
+  <span><b>Scroll karo</b> to start the music 🎵</span>
+</div>
+
+<!-- ============================================================
+     ANNOUNCEMENT
+     ============================================================ -->
+<div class="announce">
+  <b>FREE SHIPPING</b> &nbsp;·&nbsp; On all orders above ₹1,499 &nbsp;·&nbsp; Easy 30-day returns
+</div>
+
+<!-- ============================================================
+     HEADER
+     ============================================================ -->
+<header class="header" id="header">
+  <div class="container">
+    <nav class="nav">
+      <div class="brand" id="brand" role="button" tabindex="0" aria-label="WEARLY home">WEARLY</div>
+      <ul class="nav-links">
+        <li><a href="#" class="active">Men</a></li>
+        <li><a href="#">Women</a></li>
+        <li><a href="#">Kids</a></li>
+        <li><a href="#new">New Arrivals</a></li>
+        <li><a href="#" class="sale-link">Sale</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="icon-btn" aria-label="Toggle music" id="musicToggle" title="Music on/off">
+          <svg viewBox="0 0 24 24" id="musicIconOn"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          <svg viewBox="0 0 24 24" id="musicIconOff" style="display:none"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><line x1="3" y1="3" x2="21" y2="21"/></svg>
+        </button>
+        <button class="icon-btn" aria-label="Search" data-secret>
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        </button>
+        <button class="icon-btn" aria-label="Wishlist" id="wishBtn">
+          <svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+          <span class="badge" id="wishBadge">0</span>
+        </button>
+        <button class="icon-btn" aria-label="Cart" id="cartBtn">
+          <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="badge" id="cartBadge">0</span>
+        </button>
+        <button class="icon-btn" aria-label="Account" data-secret>
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+        </button>
+        <button class="icon-btn hamburger" aria-label="Menu" id="menuBtn">
+          <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- Mobile menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#">Men</a>
+  <a href="#">Women</a>
+  <a href="#">Kids</a>
+  <a href="#new">New Arrivals</a>
+  <a href="#" style="color:var(--sale)">Sale</a>
+</div>
+
+<!-- ============================================================
+     MAIN
+     ============================================================ -->
+<main>
+<section class="container hero">
+  <div class="hero-text">
+    <div class="hero-eyebrow">New Season '26</div>
+    <h1>Your style.<br><em>Your story.</em></h1>
+    <p class="hero-lede">
+      Thoughtfully designed essentials for the way you live, move, and express yourself.
+      Ethically made, endlessly wearable.
+    </p>
+    <div class="hero-cta">
+      <button class="btn" data-secret>Shop Men</button>
+      <button class="btn ghost" data-secret>Shop Women</button>
+    </div>
+    <div class="hero-meta">
+      <div><strong>240+</strong><span>New Pieces</span></div>
+      <div><strong>4.9★</strong><span>12k Reviews</span></div>
+      <div><strong>30d</strong><span>Free Returns</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1000&q=80&auto=format&fit=crop" alt="Model wearing new season collection" />
+    <div class="hero-badge">
+      <strong>Spring / Summer '26</strong>
+      <span>Now available in-store & online</span>
+    </div>
+  </div>
+</section>
+
+<div class="strip" aria-hidden="true">
+  <div class="strip-track">
+    <span>Free Shipping Over ₹1,499</span>
+    <span>Ethically Made</span>
+    <span>30-Day Returns</span>
+    <span>New Season '26</span>
+    <span>Free Shipping Over ₹1,499</span>
+    <span>Ethically Made</span>
+    <span>30-Day Returns</span>
+    <span>New Season '26</span>
+  </div>
+</div>
+
+<section class="container section" id="new">
+  <div class="section-head">
+    <div>
+      <h2 class="serif">Trending Now</h2>
+      <p>Curated pieces for your everyday style — handpicked by our design team.</p>
+    </div>
+    <a href="#" class="link-arrow">View all →</a>
+  </div>
+
+  <div class="filters" role="tablist">
+    <button class="chip active" data-filter="all">All</button>
+    <button class="chip" data-filter="men">Men</button>
+    <button class="chip" data-filter="women">Women</button>
+    <button class="chip" data-filter="unisex">Unisex</button>
+    <button class="chip" data-filter="footwear">Footwear</button>
+  </div>
+
+  <div class="grid" id="productGrid"></div>
+</section>
+
+<section class="container">
+  <div class="editorial">
+    <div class="editorial-text">
+      <div class="eyebrow">Limited Edition</div>
+      <h3 class="serif">The Linen Collection</h3>
+      <p>Breathable, lightweight, and made to last. Our new linen capsule is crafted from 100% European flax — perfect for warm days and easy evenings.</p>
+      <button class="btn" data-secret>Explore Collection</button>
+    </div>
+    <div class="editorial-img">
+      <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=900&q=80&auto=format&fit=crop" alt="Linen collection editorial" />
+    </div>
+  </div>
+</section>
+
+<section class="container">
+  <div class="features">
+    <div class="feature">
+      <svg viewBox="0 0 24 24"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+      <h4>Free Shipping</h4>
+      <p>On all orders over ₹1,499</p>
+    </div>
+    <div class="feature">
+      <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+      <h4>Easy Returns</h4>
+      <p>30-day hassle-free returns</p>
+    </div>
+    <div class="feature">
+      <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      <h4>Secure Payment</h4>
+      <p>256-bit SSL encryption</p>
+    </div>
+    <div class="feature">
+      <svg viewBox="0 0 24 24"><path d="M12 2 3 7v6c0 5 3.5 9 9 9s9-4 9-9V7z"/><path d="m9 12 2 2 4-4"/></svg>
+      <h4>Ethically Made</h4>
+      <p>Fair wages, sustainable fabrics</p>
+    </div>
+  </div>
+</section>
+
+<section class="container">
+  <div class="newsletter">
+    <h3 class="serif">Join the WEARLY list</h3>
+    <p>Be the first to know about new drops, exclusive offers, and style stories. No spam — just the good stuff.</p>
+    <form onsubmit="event.preventDefault(); showToast('Subscribed — welcome to WEARLY!'); this.reset();">
+      <input type="email" placeholder="Enter your email" required aria-label="Email address" />
+      <button class="btn" type="submit">Subscribe</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand">WEARLY</div>
+        <p>Premium fashion designed for real life. Ethically made, endlessly wearable.</p>
+        <div class="socials">
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+          <a href="#" aria-label="Twitter"><svg viewBox="0 0 24 24"><path d="M22 4.01c-.8.4-1.7.67-2.6.79A4.5 4.5 0 0 0 21.4 2a9 9 0 0 1-2.87 1.1A4.48 4.48 0 0 0 11.9 7.5c0 .35.04.7.11 1.03A12.7 12.7 0 0 1 2.8 3.6a4.5 4.5 0 0 0 1.4 6 4.4 4.4 0 0 1-2-.55v.06a4.5 4.5 0 0 0 3.6 4.4c-.65.18-1.35.2-2 .08a4.5 4.5 0 0 0 4.2 3.1A9 9 0 0 1 2 18.6a12.7 12.7 0 0 0 6.9 2c8.3 0 12.8-6.9 12.8-12.8v-.6A9 9 0 0 0 24 4.6a9 9 0 0 1-2 .5z"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Shop</h5>
+        <ul>
+          <li><a href="#">Men</a></li>
+          <li><a href="#">Women</a></li>
+          <li><a href="#">Kids</a></li>
+          <li><a href="#">Sale</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Help</h5>
+        <ul>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">Shipping</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">Size Guide</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Sustainability</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 WEARLY. All rights reserved.</div>
+      <div class="payment">
+        <span>VISA</span><span>MASTERCARD</span><span>UPI</span><span>AMEX</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+     CART DRAWER
+     ============================================================ -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="cartDrawer" aria-label="Shopping cart">
+  <div class="drawer-head">
+    <div>
+      <h3 class="serif">Your Bag</h3>
+      <div class="count" id="cartCount">0 items</div>
+    </div>
+    <button class="close-btn" id="closeCart" aria-label="Close cart">
+      <svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot" id="cartFoot" style="display:none">
+    <div class="summary-row"><span>Subtotal</span><span id="subtotal">₹0</span></div>
+    <div class="summary-row"><span>Shipping</span><span style="color:var(--success);font-weight:600">FREE</span></div>
+    <div class="summary-row total"><span>Total</span><span id="total">₹0</span></div>
+    <button class="btn full" onclick="showToast('Checkout coming soon ✨')">Proceed to Checkout</button>
+  </div>
+</aside>
+
+<!-- ============================================================
+     TOASTS
+     ============================================================ -->
+<div class="toasts" id="toasts"></div>
+
+<!-- Hidden surprise note -->
+<div class="secret-note" id="secretNote" title="♪">♪</div>
+
+<script>
+/* ============================================================
+   🎵 MUSIC ENGINE — MP3 based
+   ============================================================ */
+const Music = (() => {
+  const bgAudio = document.getElementById('bgMusic');
+  const surpriseAudio = document.getElementById('surpriseMusic');
+
+  const BG_VOLUME = 1.0;
+  const SURPRISE_VOLUME = 0.7;
+
+  let started = false;
+  let muted = false;
+
+  if (bgAudio){
+    bgAudio.volume = 0;
+    bgAudio.loop = true;
+  }
+  if (surpriseAudio){
+    surpriseAudio.volume = SURPRISE_VOLUME;
+  }
+
+  function fadeIn(audio, targetVol, duration = 2500){
+    if (!audio) return;
+    const stepTime = 50;
+    const steps = duration / stepTime;
+    const increment = targetVol / steps;
+    let current = audio.volume;
+
+    const fade = setInterval(() => {
+      current += increment;
+      if (current >= targetVol){
+        audio.volume = targetVol;
+        clearInterval(fade);
+      } else {
+        audio.volume = current;
+      }
+    }, stepTime);
+  }
+
+  function fadeOut(audio, duration = 600){
+    if (!audio) return;
+    const stepTime = 50;
+    const steps = duration / stepTime;
+    const startVol = audio.volume;
+    const decrement = startVol / steps;
+    let current = startVol;
+
+    const fade = setInterval(() => {
+      current -= decrement;
+      if (current <= 0){
+        audio.volume = 0;
+        clearInterval(fade);
+      } else {
+        audio.volume = current;
+      }
+    }, stepTime);
+  }
+
+  function tryAutoplay(){
+    if (!bgAudio) return false;
+    const playPromise = bgAudio.play();
+
+    if (playPromise !== undefined){
+      playPromise
+        .then(() => {
+          started = true;
+          hideUnlockBanner();
+          fadeIn(bgAudio, BG_VOLUME, 2500);
+        })
+        .catch(() => {
+          showUnlockBanner();
+        });
+    } else {
+      showUnlockBanner();
+    }
+  }
+
+  function start(){
+    if (!bgAudio) return false;
+    if (started){
+      if (bgAudio.paused) bgAudio.play();
+      fadeIn(bgAudio, BG_VOLUME, 1200);
+      return true;
+    }
+    bgAudio.play()
+      .then(() => {
+        started = true;
+        hideUnlockBanner();
+        fadeIn(bgAudio, BG_VOLUME, 1200);
+      })
+      .catch(err => {
+        console.warn('Audio play failed:', err);
+        showUnlockBanner();
+      });
+    return true;
+  }
+
+  function playSurpriseTune(){
+    if (!surpriseAudio){
+      console.log('No surprise.mp3 — skipping');
+      return;
+    }
+    const originalVol = bgAudio ? bgAudio.volume : 0;
+    if (bgAudio) fadeOut(bgAudio, 200);
+
+    surpriseAudio.currentTime = 0;
+    surpriseAudio.volume = SURPRISE_VOLUME;
+    surpriseAudio.play()
+      .then(() => {
+        surpriseAudio.onended = () => {
+          if (bgAudio) fadeIn(bgAudio, originalVol || BG_VOLUME, 600);
+        };
+      })
+      .catch(err => console.warn('Surprise tune failed:', err));
+  }
+
+  function showUnlockBanner(){
+    const b = document.getElementById('musicUnlock');
+    if (b) b.classList.add('show');
+  }
+  function hideUnlockBanner(){
+    const b = document.getElementById('musicUnlock');
+    if (b) b.classList.remove('show');
+  }
+
+  function mute(){
+    if (!bgAudio) return;
+    muted = true;
+    fadeOut(bgAudio, 400);
+  }
+  function unmute(){
+    if (!bgAudio) return;
+    muted = false;
+    fadeIn(bgAudio, BG_VOLUME, 600);
+  }
+  function toggle(){
+    if (muted) unmute(); else mute();
+  }
+
+  return {
+    start, tryAutoplay, playSurpriseTune,
+    mute, unmute, toggle,
+    showUnlockBanner, hideUnlockBanner,
+    isMuted: () => muted
+  };
+})();
+
+/* ============================================================
+   🎵 SCROLL-TRIGGERED MUSIC
+   - Page open par kuch nahi bajega
+   - Jaise hi user scroll karega, music start hoga
+   - Ek baar trigger hone ke baad dobara trigger nahi hoga
+   ============================================================ */
+let scrollMusicTriggered = false;
+
+function triggerMusicOnScroll(){
+  if (scrollMusicTriggered) return;
+  if (window.scrollY < 30) return; // chhote accidental scroll ignore karo
+
+  scrollMusicTriggered = true;
+
+  // Music start
+  Music.start();
+
+  // Ab saare listeners hata do
+  window.removeEventListener('scroll', triggerMusicOnScroll);
+  window.removeEventListener('wheel', triggerMusicOnScroll);
+  window.removeEventListener('touchmove', triggerMusicOnScroll);
+  window.removeEventListener('keydown', triggerMusicOnScroll);
+}
+
+// Multiple scroll methods — jaldi trigger hone ke liye
+window.addEventListener('scroll', triggerMusicOnScroll, { passive:true });
+window.addEventListener('wheel', triggerMusicOnScroll, { passive:true });
+window.addEventListener('touchmove', triggerMusicOnScroll, { passive:true });
+window.addEventListener('keydown', triggerMusicOnScroll, { passive:true });
+
+/* Fallback: agar banner dikh raha ho (browser ne scroll se block kiya),
+   to kisi bhi gesture pe unlock karo */
+['click','keydown','touchstart','pointerdown','scroll','wheel','touchmove'].forEach(evt => {
+  window.addEventListener(evt, () => {
+    if (!document.getElementById('musicUnlock').classList.contains('show')) return;
+    Music.start();
+    Music.hideUnlockBanner();
+  }, { once:true, passive:true });
+});
+
+/* Unlock banner click */
+document.getElementById('musicUnlock').addEventListener('click', () => {
+  Music.start();
+  Music.hideUnlockBanner();
+});
+
+/* ============================================================
+   MUSIC MUTE / UNMUTE BUTTON
+   ============================================================ */
+let musicMuted = false;
+const musicToggleBtn = document.getElementById('musicToggle');
+if (musicToggleBtn){
+  musicToggleBtn.addEventListener('click', () => {
+    musicMuted = !musicMuted;
+    if (musicMuted){
+      Music.mute();
+      document.getElementById('musicIconOn').style.display = 'none';
+      document.getElementById('musicIconOff').style.display = 'block';
+      musicToggleBtn.classList.add('active');
+      showToast('Music muted 🔇');
+    } else {
+      Music.unmute();
+      document.getElementById('musicIconOn').style.display = 'block';
+      document.getElementById('musicIconOff').style.display = 'none';
+      musicToggleBtn.classList.remove('active');
+      showToast('Music on 🎵');
+    }
+  });
+}
+
+/* ============================================================
+   PRODUCT DATA
+   ============================================================ */
+const PRODUCTS = [
+  { id:1, name:'Oversized Cotton Tee',     cat:'Men · Essentials',  price:1299, old:1899, tag:'new',  rating:4.8, reviews:214, img:'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=700&q=80&auto=format&fit=crop', filter:'men' },
+  { id:2, name:'Floral Midi Dress',        cat:'Women · Summer',    price:2499, old:3599, tag:'sale', rating:4.9, reviews:389, img:'https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=700&q=80&auto=format&fit=crop', filter:'women' },
+  { id:3, name:'Classic Denim Jacket',     cat:'Unisex · Outerwear',price:3299, old:0,    tag:'new',  rating:4.7, reviews:156, img:'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=700&q=80&auto=format&fit=crop', filter:'unisex' },
+  { id:4, name:'Urban Street Sneakers',    cat:'Footwear · Casual', price:2799, old:3499, tag:'sale', rating:4.6, reviews:502, img:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=700&q=80&auto=format&fit=crop', filter:'footwear' },
+  { id:5, name:'Relaxed Linen Shirt',      cat:'Men · Summer',      price:1899, old:0,    tag:'new',  rating:4.8, reviews:98,  img:'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=700&q=80&auto=format&fit=crop', filter:'men' },
+  { id:6, name:'Pleated Wide Trousers',    cat:'Women · Tailored',  price:2299, old:2999, tag:'sale', rating:4.7, reviews:231, img:'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=700&q=80&auto=format&fit=crop', filter:'women' },
+  { id:7, name:'Canvas Tote Bag',          cat:'Unisex · Accessory',price:999,  old:0,    tag:'new',  rating:4.9, reviews:412, img:'https://images.unsplash.com/photo-1544816155-12df9643f363?w=700&q=80&auto=format&fit=crop', filter:'unisex' },
+  { id:8, name:'Leather Chelsea Boots',    cat:'Footwear · Formal', price:4499, old:5999, tag:'sale', rating:4.8, reviews:187, img:'https://images.unsplash.com/photo-1608256246200-53e635b5b65f?w=700&q=80&auto=format&fit=crop', filter:'footwear' }
+];
+
+/* ============================================================
+   STATE
+   ============================================================ */
+const state = {
+  cart: [],
+  wishlist: new Set(),
+  activeFilter: 'all'
+};
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+const $  = (s, p=document) => p.querySelector(s);
+const $$ = (s, p=document) => [...p.querySelectorAll(s)];
+const fmt = n => '₹' + n.toLocaleString('en-IN');
+
+function stars(r){
+  const full = Math.floor(r);
+  const half = r - full >= 0.5;
+  return '★'.repeat(full) + (half ? '☆' : '') + '☆'.repeat(5 - full - (half ? 1 : 0));
+}
+function product(id){ return PRODUCTS.find(p => p.id === id); }
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+function showToast(msg){
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.innerHTML = `<svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>${msg}</span>`;
+  $('#toasts').appendChild(t);
+  requestAnimationFrame(() => t.classList.add('show'));
+  setTimeout(() => {
+    t.classList.remove('show');
+    setTimeout(() => t.remove(), 400);
+  }, 2400);
+}
+
+/* ============================================================
+   RENDER PRODUCTS
+   ============================================================ */
+function renderProducts(){
+  const grid = $('#productGrid');
+  const list = state.activeFilter === 'all'
+    ? PRODUCTS
+    : PRODUCTS.filter(p => p.filter === state.activeFilter);
+
+  grid.innerHTML = list.map(p => {
+    const discount = p.old ? Math.round((1 - p.price / p.old) * 100) : 0;
+    const tagHTML = p.tag === 'sale'
+      ? `<span class="tag sale">-${discount}%</span>`
+      : p.tag === 'new'
+        ? `<span class="tag new">New</span>` : '';
+    const wished = state.wishlist.has(p.id) ? 'active' : '';
+    return `
+      <article class="card" data-id="${p.id}">
+        <div class="card-media">
+          ${tagHTML}
+          <button class="wish ${wished}" data-wish="${p.id}" aria-label="Add to wishlist">
+            <svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+          </button>
+          <img src="${p.img}" alt="${p.name}" loading="lazy" />
+          <button class="quick-add" data-add="${p.id}">Add to Bag</button>
+        </div>
+        <div class="card-body">
+          <div class="card-cat">${p.cat}</div>
+          <h3 class="card-title">${p.name}</h3>
+          <div class="card-rating">
+            <span class="stars">${stars(p.rating)}</span>
+            <span>${p.rating} · ${p.reviews} reviews</span>
+          </div>
+          <div class="price-row">
+            <span class="price">${fmt(p.price)}</span>
+            ${p.old ? `<span class="price-old">${fmt(p.old)}</span>` : ''}
+            ${p.old ? `<span class="discount">Save ${discount}%</span>` : ''}
+          </div>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+/* ============================================================
+   CART
+   ============================================================ */
+function addToCart(id){
+  const item = state.cart.find(i => i.id === id);
+  if (item) item.qty++;
+  else state.cart.push({ id, qty:1 });
+  updateCartUI(true);
+  pulseBadge($('#cartBadge'));
+  showToast(`${product(id).name} added to bag`);
+}
+function removeFromCart(id){
+  state.cart = state.cart.filter(i => i.id !== id);
+  updateCartUI();
+}
+function changeQty(id, delta){
+  const item = state.cart.find(i => i.id === id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) removeFromCart(id);
+  else updateCartUI();
+}
+function cartTotals(){
+  let subtotal = 0, count = 0;
+  state.cart.forEach(i => {
+    const p = product(i.id);
+    subtotal += p.price * i.qty;
+    count += i.qty;
+  });
+  return { subtotal, count };
+}
+function updateCartUI(pulse){
+  const { subtotal, count } = cartTotals();
+  const badge = $('#cartBadge');
+  badge.textContent = count;
+  badge.classList.toggle('show', count > 0);
+  if (pulse) pulseBadge(badge);
+  $('#cartCount').textContent = `${count} item${count === 1 ? '' : 's'}`;
+
+  const body = $('#cartBody');
+  const foot = $('#cartFoot');
+
+  if (!state.cart.length){
+    body.innerHTML = `
+      <div class="empty-cart">
+        <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <p>Your bag is empty</p>
+        <button class="btn" onclick="closeCart(); document.getElementById('new').scrollIntoView({behavior:'smooth'})">Start Shopping</button>
+      </div>`;
+    foot.style.display = 'none';
+    return;
+  }
+  foot.style.display = 'block';
+  body.innerHTML = state.cart.map(i => {
+    const p = product(i.id);
+    return `
+      <div class="cart-item">
+        <div class="cart-item-img"><img src="${p.img}" alt="${p.name}" /></div>
+        <div class="cart-item-info">
+          <h4>${p.name}</h4>
+          <div class="meta">${p.cat}</div>
+          <div class="p">${fmt(p.price)}</div>
+          <div class="qty">
+            <button onclick="changeQty(${p.id}, -1)" aria-label="Decrease">−</button>
+            <span>${i.qty}</span>
+            <button onclick="changeQty(${p.id}, 1)" aria-label="Increase">+</button>
+          </div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-weight:700;font-size:14px">${fmt(p.price * i.qty)}</div>
+          <button class="remove" onclick="removeFromCart(${p.id})">Remove</button>
+        </div>
+      </div>`;
+  }).join('');
+  $('#subtotal').textContent = fmt(subtotal);
+  $('#total').textContent = fmt(subtotal);
+}
+function pulseBadge(el){
+  el.classList.remove('pulse');
+  void el.offsetWidth;
+  el.classList.add('pulse');
+}
+function openCart(){
+  $('#cartDrawer').classList.add('open');
+  $('#overlay').classList.add('open');
+  document.body.classList.add('no-scroll');
+}
+function closeCart(){
+  $('#cartDrawer').classList.remove('open');
+  $('#overlay').classList.remove('open');
+  document.body.classList.remove('no-scroll');
+}
+
+/* ============================================================
+   WISHLIST
+   ============================================================ */
+function toggleWish(id, btn){
+  if (state.wishlist.has(id)){
+    state.wishlist.delete(id);
+    btn.classList.remove('active');
+  } else {
+    state.wishlist.add(id);
+    btn.classList.add('active');
+    showToast('Added to wishlist ♡');
+  }
+  const wb = $('#wishBadge');
+  wb.textContent = state.wishlist.size;
+  wb.classList.toggle('show', state.wishlist.size > 0);
+  pulseBadge(wb);
+}
+
+/* ============================================================
+   EVENTS
+   ============================================================ */
+document.addEventListener('click', (e) => {
+  const addBtn = e.target.closest('[data-add]');
+  if (addBtn){ e.stopPropagation(); addToCart(+addBtn.dataset.add); return; }
+  const wishBtn = e.target.closest('[data-wish]');
+  if (wishBtn){ e.stopPropagation(); toggleWish(+wishBtn.dataset.wish, wishBtn); return; }
+  const chip = e.target.closest('.chip');
+  if (chip){
+    $$('.chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    state.activeFilter = chip.dataset.filter;
+    renderProducts();
+  }
+});
+
+$('#cartBtn').addEventListener('click', openCart);
+$('#closeCart').addEventListener('click', closeCart);
+$('#overlay').addEventListener('click', closeCart);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCart(); });
+
+$('#menuBtn').addEventListener('click', () => {
+  $('#mobileMenu').classList.toggle('open');
+});
+$$('#mobileMenu a').forEach(a => a.addEventListener('click', () => {
+  $('#mobileMenu').classList.remove('open');
+}));
+
+window.addEventListener('scroll', () => {
+  $('#header').classList.toggle('scrolled', window.scrollY > 8);
+}, { passive:true });
+
+/* ============================================================
+   SURPRISE TUNE — hidden interactions
+   ============================================================ */
+document.addEventListener('click', (e) => {
+  if (e.target.closest('[data-secret]')) Music.playSurpriseTune();
+});
+$('#secretNote').addEventListener('click', () => {
+  Music.playSurpriseTune();
+  showToast('🎵 Shhh... our little secret');
+});
+
+let secretClicks = 0, secretTimer = null;
+$('#brand').addEventListener('click', () => {
+  secretClicks++;
+  clearTimeout(secretTimer);
+  secretTimer = setTimeout(() => secretClicks = 0, 1400);
+  if (secretClicks >= 5){
+    secretClicks = 0;
+    Music.playSurpriseTune();
+    setTimeout(() => Music.playSurpriseTune(), 1000);
+  }
+});
+$('#brand').addEventListener('keydown', e => { if (e.key === 'Enter') $('#brand').click(); });
+
+/* ============================================================
+   INIT
+   ============================================================ */
+renderProducts();
+updateCartUI();
+</script>
+</body>
+</html>
